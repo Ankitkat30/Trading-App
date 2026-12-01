@@ -181,9 +181,21 @@ flutter test integration_test/app_flow_test.dart
 
 ---
 
-## 14. Screenshots
+## 14. Screenshots & Walkthrough Video
 
-_Add screenshots or screen recordings of Market Overview, Watchlist, Order Ticket, Portfolio, and Order Confirmation here._
+- **Walkthrough Video**: [Watch End-to-End Demo on Google Drive](https://drive.google.com/file/d/1Asd6R4Y6gyRe8Ermws0voclgBCbjp4zQ/view?usp=sharing)
+
+| Screen 1 | Screen 2 | Screen 3 | Screen 4 |
+| :---: | :---: | :---: | :---: |
+| ![Screenshot 1](docs/screenshots/Simulator%20Screenshot%20-%20iPhone%2017%20Pro%20-%202026-12-01%20at%2014.00.06.png) | ![Screenshot 2](docs/screenshots/Simulator%20Screenshot%20-%20iPhone%2017%20Pro%20-%202026-12-01%20at%2014.00.23.png) | ![Screenshot 3](docs/screenshots/Simulator%20Screenshot%20-%20iPhone%2017%20Pro%20-%202026-12-01%20at%2014.00.30.png) | ![Screenshot 4](docs/screenshots/Simulator%20Screenshot%20-%20iPhone%2017%20Pro%20-%202026-12-01%20at%2014.00.36.png) |
+
+| Screen 5 | Screen 6 | Screen 7 | Screen 8 |
+| :---: | :---: | :---: | :---: |
+| ![Screenshot 5](docs/screenshots/Simulator%20Screenshot%20-%20iPhone%2017%20Pro%20-%202026-12-01%20at%2014.00.42.png) | ![Screenshot 6](docs/screenshots/Simulator%20Screenshot%20-%20iPhone%2017%20Pro%20-%202026-12-01%20at%2014.00.47.png) | ![Screenshot 7](docs/screenshots/Simulator%20Screenshot%20-%20iPhone%2017%20Pro%20-%202026-12-01%20at%2014.00.58.png) | ![Screenshot 8](docs/screenshots/Simulator%20Screenshot%20-%20iPhone%2017%20Pro%20-%202026-12-01%20at%2014.01.09.png) |
+
+| Screen 9 | Screen 10 | Screen 11 | Screen 12 | Screen 13 |
+| :---: | :---: | :---: | :---: | :---: |
+| ![Screenshot 9](docs/screenshots/Simulator%20Screenshot%20-%20iPhone%2017%20Pro%20-%202026-12-01%20at%2014.01.14.png) | ![Screenshot 10](docs/screenshots/Simulator%20Screenshot%20-%20iPhone%2017%20Pro%20-%202026-12-01%20at%2014.01.16.png) | ![Screenshot 11](docs/screenshots/Simulator%20Screenshot%20-%20iPhone%2017%20Pro%20-%202026-12-01%20at%2014.01.23.png) | ![Screenshot 12](docs/screenshots/Simulator%20Screenshot%20-%20iPhone%2017%20Pro%20-%202026-12-01%20at%2014.01.27.png) | ![Screenshot 13](docs/screenshots/Simulator%20Screenshot%20-%20iPhone%2017%20Pro%20-%202026-12-01%20at%2014.01.35.png) |
 
 ---
 
