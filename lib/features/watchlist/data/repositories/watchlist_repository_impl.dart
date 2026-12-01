@@ -1,13 +1,12 @@
+import 'package:trading_app_021/core/constants/stock_constants.dart';
+import 'package:trading_app_021/core/error/app_exception.dart';
+import 'package:trading_app_021/core/error/error_handler.dart';
+import 'package:trading_app_021/features/watchlist/data/datasources/watchlist_local_data_source.dart';
+import 'package:trading_app_021/features/watchlist/data/models/watchlist_model.dart';
+import 'package:trading_app_021/features/watchlist/domain/entities/watchlist.dart';
+import 'package:trading_app_021/features/watchlist/domain/repositories/watchlist_repository.dart';
+import 'package:trading_app_021/shared/models/app_result.dart';
 import 'package:uuid/uuid.dart';
-
-import '../../../../core/constants/stock_constants.dart';
-import '../../../../core/error/app_exception.dart';
-import '../../../../core/error/error_handler.dart';
-import '../../../../shared/models/app_result.dart';
-import '../../domain/entities/watchlist.dart';
-import '../../domain/repositories/watchlist_repository.dart';
-import '../datasources/watchlist_local_data_source.dart';
-import '../models/watchlist_model.dart';
 
 class WatchlistRepositoryImpl implements WatchlistRepository {
   WatchlistRepositoryImpl(this._localDataSource, {Uuid? uuid})

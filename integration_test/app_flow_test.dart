@@ -31,7 +31,7 @@ void main() {
     engine.emitManualTick(symbol: 'RELIANCE', nextPricePaise: 200000); // ₹2,000
 
     // 1. Launch application -> Splash -> Phone Login -> OTP -> Security Setup -> Market.
-    await tester.pumpWidget(const TradingApp(key: ValueKey('restarted_app')));
+    await tester.pumpWidget(const TradingApp(key: ValueKey('initial_app')));
     await tester.pump(const Duration(milliseconds: 1300));
     await tester.pumpAndSettle();
 
@@ -172,8 +172,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 1300));
     await tester.pumpAndSettle();
 
-    // Unlock with Biometrics on reopen.
-    await tester.tap(find.byIcon(Icons.fingerprint_rounded));
+    // Unlock with 6-digit PIN on reopen.
+    await tester.enterText(find.byType(TextFormField), '123456');
     await tester.pumpAndSettle();
 
     // 15. Verify all persisted information is restored.

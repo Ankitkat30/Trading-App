@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
-import '../../../../core/utils/decimal_utils.dart';
-import '../../domain/entities/holding.dart';
+import 'package:trading_app_021/core/utils/decimal_utils.dart';
+import 'package:trading_app_021/features/holdings/domain/entities/holding.dart';
 
 enum HoldingsStatus { initial, loading, loaded, error }
 

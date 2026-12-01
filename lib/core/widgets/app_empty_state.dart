@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_dimensions.dart';
+import 'package:trading_app_021/app/theme/app_dimensions.dart';
 
 /// Reusable empty state widget with icon, title, subtitle, and optional CTA.
 class AppEmptyState extends StatelessWidget {

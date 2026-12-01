@@ -1,5 +1,5 @@
-import '../../../../core/constants/stock_constants.dart';
-import '../entities/stock_price.dart';
+import 'package:trading_app_021/core/constants/stock_constants.dart';
+import 'package:trading_app_021/features/market/domain/entities/stock_price.dart';
 
 /// Contract for accessing stock master data and real-time price streams.
 abstract interface class MarketRepository {

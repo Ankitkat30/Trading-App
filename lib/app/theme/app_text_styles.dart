@@ -1,59 +1,59 @@
 import 'package:flutter/material.dart';
 
-/// Typography tokens with tabular figures for financial numbers.
+/// Refined, dense institutional typography tokens with tabular figures.
 abstract final class AppTextStyles {
   static const List<FontFeature> tabularFigures = [
     FontFeature.tabularFigures(),
   ];
 
   static const TextStyle headlineLarge = TextStyle(
-    fontSize: 24,
-    fontWeight: FontWeight.w700,
-    letterSpacing: -0.5,
-  );
-
-  static const TextStyle headlineMedium = TextStyle(
-    fontSize: 18,
-    fontWeight: FontWeight.w700,
+    fontSize: 20,
+    fontWeight: FontWeight.w600,
     letterSpacing: -0.3,
   );
 
+  static const TextStyle headlineMedium = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w600,
+    letterSpacing: -0.2,
+  );
+
   static const TextStyle titleMedium = TextStyle(
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: FontWeight.w600,
   );
 
   static const TextStyle bodyMedium = TextStyle(
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: FontWeight.w400,
   );
 
   static const TextStyle bodySmall = TextStyle(
-    fontSize: 12,
+    fontSize: 11.5,
     fontWeight: FontWeight.w400,
   );
 
   static const TextStyle priceLarge = TextStyle(
-    fontSize: 22,
-    fontWeight: FontWeight.w700,
+    fontSize: 18,
+    fontWeight: FontWeight.w600,
     fontFeatures: tabularFigures,
   );
 
   static const TextStyle priceMedium = TextStyle(
-    fontSize: 15,
+    fontSize: 13.5,
     fontWeight: FontWeight.w600,
     fontFeatures: tabularFigures,
   );
 
   static const TextStyle priceSmall = TextStyle(
-    fontSize: 12,
+    fontSize: 11.5,
     fontWeight: FontWeight.w500,
     fontFeatures: tabularFigures,
   );
 
   static const TextStyle labelBadge = TextStyle(
-    fontSize: 11,
+    fontSize: 10.5,
     fontWeight: FontWeight.w600,
-    letterSpacing: 0.3,
+    letterSpacing: 0.2,
   );
 }

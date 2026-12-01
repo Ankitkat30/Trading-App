@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-import 'currency_formatter.dart';
+import 'package:trading_app_021/core/utils/currency_formatter.dart';
 
 /// Immutable exact-paise monetary value object (1 INR = 100 paise).
 ///

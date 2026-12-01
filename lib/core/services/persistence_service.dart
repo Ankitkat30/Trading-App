@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../constants/app_constants.dart';
-import '../error/app_exception.dart';
+import 'package:trading_app_021/core/constants/app_constants.dart';
+import 'package:trading_app_021/core/error/app_exception.dart';
 
 /// Centralized local persistence service wrapping Hive boxes and SharedPreferences.
 ///

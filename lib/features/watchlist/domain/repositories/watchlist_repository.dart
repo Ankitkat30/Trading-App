@@ -1,5 +1,5 @@
-import '../../../../shared/models/app_result.dart';
-import '../entities/watchlist.dart';
+import 'package:trading_app_021/features/watchlist/domain/entities/watchlist.dart';
+import 'package:trading_app_021/shared/models/app_result.dart';
 
 abstract interface class WatchlistRepository {
   Future<AppResult<List<Watchlist>>> getWatchlists();

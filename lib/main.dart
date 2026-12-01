@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-import 'app/app.dart';
-import 'app/di/injection_container.dart';
-import 'core/services/market_data_engine.dart';
-import 'core/services/persistence_service.dart';
+import 'package:trading_app_021/app/app.dart';
+import 'package:trading_app_021/app/di/injection_container.dart';
+import 'package:trading_app_021/core/services/market_data_engine.dart';
+import 'package:trading_app_021/core/services/persistence_service.dart';
 
 Future<void> main() async {
   // 1. Initialize Flutter bindings.
   WidgetsFlutterBinding.ensureInitialized();
+  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
   // 2. Initialize local storage gracefully.
   final persistenceService = PersistenceService();

@@ -1,15 +1,14 @@
+import 'package:trading_app_021/core/constants/stock_constants.dart';
+import 'package:trading_app_021/core/error/app_failure.dart';
+import 'package:trading_app_021/core/utils/decimal_utils.dart';
+import 'package:trading_app_021/features/holdings/domain/entities/holding.dart';
+import 'package:trading_app_021/features/holdings/domain/repositories/holdings_repository.dart';
+import 'package:trading_app_021/features/market/domain/repositories/market_repository.dart';
+import 'package:trading_app_021/features/orders/domain/entities/trade_order.dart';
+import 'package:trading_app_021/features/orders/domain/repositories/order_repository.dart';
+import 'package:trading_app_021/features/wallet/domain/repositories/wallet_repository.dart';
+import 'package:trading_app_021/shared/models/app_result.dart';
 import 'package:uuid/uuid.dart';
-
-import '../../../../core/constants/stock_constants.dart';
-import '../../../../core/error/app_failure.dart';
-import '../../../../core/utils/decimal_utils.dart';
-import '../../../../shared/models/app_result.dart';
-import '../../../holdings/domain/entities/holding.dart';
-import '../../../holdings/domain/repositories/holdings_repository.dart';
-import '../../../market/domain/repositories/market_repository.dart';
-import '../../../wallet/domain/repositories/wallet_repository.dart';
-import '../entities/trade_order.dart';
-import '../repositories/order_repository.dart';
 
 /// Executes a Buy or Sell order atomically across Wallet, Holdings, and Orders.
 ///

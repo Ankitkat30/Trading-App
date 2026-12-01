@@ -1,11 +1,14 @@
-import '../../../../core/constants/app_constants.dart';
-import '../../../../core/services/persistence_service.dart';
-import '../../domain/repositories/auth_repository.dart';
+import 'package:trading_app_021/core/constants/app_constants.dart';
+import 'package:trading_app_021/core/services/biometric_service.dart';
+import 'package:trading_app_021/core/services/persistence_service.dart';
+import 'package:trading_app_021/features/profile/domain/repositories/auth_repository.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
-  AuthRepositoryImpl(this._persistence);
+  AuthRepositoryImpl(this._persistence, {BiometricService? biometricService})
+    : _biometricService = biometricService ?? BiometricService();
 
   final PersistenceService _persistence;
+  final BiometricService _biometricService;
 
   @override
   bool isLoggedIn() {
@@ -55,6 +58,10 @@ class AuthRepositoryImpl implements AuthRepository {
         AppConstants.biometricEnabledKey,
         enabled.toString(),
       );
+
+  @override
+  Future<bool> authenticateBiometrics({required String reason}) =>
+      _biometricService.authenticate(reason: reason);
 
   @override
   Future<void> updatePin(String pinCode) =>

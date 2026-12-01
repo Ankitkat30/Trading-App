@@ -1,5 +1,5 @@
-import '../../../../core/constants/stock_constants.dart';
-import '../../domain/entities/holding.dart';
+import 'package:trading_app_021/core/constants/stock_constants.dart';
+import 'package:trading_app_021/features/holdings/domain/entities/holding.dart';
 
 class HoldingModel extends Holding {
   const HoldingModel({

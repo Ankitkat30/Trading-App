@@ -3,8 +3,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../app/theme/app_colors.dart';
-import '../../core/utils/app_snackbar.dart';
+import 'package:trading_app_021/app/theme/app_colors.dart';
+import 'package:trading_app_021/core/utils/app_snackbar.dart';
 
 /// Shell scaffold with a Zomato-style floating bottom navigation bar that hides
 /// on scroll-down, reappears on scroll-up, and requires double-back to exit.

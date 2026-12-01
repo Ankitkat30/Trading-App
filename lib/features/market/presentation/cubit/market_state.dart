@@ -1,8 +1,8 @@
 import 'package:equatable/equatable.dart';
 
-import '../../../../core/constants/market_constants.dart';
-import '../../../../core/constants/stock_constants.dart';
-import '../../domain/entities/stock_price.dart';
+import 'package:trading_app_021/core/constants/market_constants.dart';
+import 'package:trading_app_021/core/constants/stock_constants.dart';
+import 'package:trading_app_021/features/market/domain/entities/stock_price.dart';
 
 enum MarketStatus { initial, loading, loaded, error }
 

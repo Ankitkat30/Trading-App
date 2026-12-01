@@ -1,7 +1,7 @@
-import '../../../../core/constants/app_constants.dart';
-import '../../../../core/constants/stock_constants.dart';
-import '../../../../core/services/persistence_service.dart';
-import '../models/holding_model.dart';
+import 'package:trading_app_021/core/constants/app_constants.dart';
+import 'package:trading_app_021/core/constants/stock_constants.dart';
+import 'package:trading_app_021/core/services/persistence_service.dart';
+import 'package:trading_app_021/features/holdings/data/models/holding_model.dart';
 
 class HoldingsLocalDataSource {
   HoldingsLocalDataSource(this._persistence);

@@ -1,8 +1,8 @@
 import 'dart:math';
 
-import '../constants/market_constants.dart';
-import '../constants/stock_constants.dart';
-import '../utils/decimal_utils.dart';
+import 'package:trading_app_021/core/constants/market_constants.dart';
+import 'package:trading_app_021/core/constants/stock_constants.dart';
+import 'package:trading_app_021/core/utils/decimal_utils.dart';
 
 /// Raw price tick emitted by [MockMarketFeed].
 class MarketTick {

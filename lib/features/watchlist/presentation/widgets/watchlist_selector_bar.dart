@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../app/theme/app_dimensions.dart';
-import '../../../../core/widgets/app_confirm_dialog.dart';
-import '../../domain/entities/watchlist.dart';
-import '../cubit/watchlist_cubit.dart';
-import 'watchlist_name_dialog.dart';
+import 'package:trading_app_021/app/theme/app_dimensions.dart';
+import 'package:trading_app_021/core/widgets/app_confirm_dialog.dart';
+import 'package:trading_app_021/features/watchlist/domain/entities/watchlist.dart';
+import 'package:trading_app_021/features/watchlist/presentation/cubit/watchlist_cubit.dart';
+import 'package:trading_app_021/features/watchlist/presentation/widgets/watchlist_name_dialog.dart';
 
 /// Horizontal chip bar for switching, renaming, or deleting watchlists.
 class WatchlistSelectorBar extends StatelessWidget {

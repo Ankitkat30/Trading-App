@@ -1,5 +1,5 @@
-import 'app_exception.dart';
-import 'app_failure.dart';
+import 'package:trading_app_021/core/error/app_exception.dart';
+import 'package:trading_app_021/core/error/app_failure.dart';
 
 /// Maps thrown exceptions into typed [AppFailure] instances.
 abstract final class ErrorHandler {

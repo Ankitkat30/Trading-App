@@ -1,5 +1,5 @@
-import '../../../../core/constants/stock_constants.dart';
-import '../../domain/entities/watchlist.dart';
+import 'package:trading_app_021/core/constants/stock_constants.dart';
+import 'package:trading_app_021/features/watchlist/domain/entities/watchlist.dart';
 
 class WatchlistModel extends Watchlist {
   WatchlistModel({

@@ -2,20 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../../app/di/injection_container.dart';
-import '../../../../app/router/route_names.dart';
-import '../../../../app/theme/app_colors.dart';
-import '../../../../app/theme/app_dimensions.dart';
-import '../../../../app/theme/app_text_styles.dart';
-import '../../../../core/constants/stock_constants.dart';
-import '../../../../core/utils/app_snackbar.dart';
-import '../../../../core/utils/currency_formatter.dart';
-import '../../../../shared/widgets/stock_symbol.dart';
-import '../../../holdings/domain/entities/holding.dart';
-import '../../domain/entities/trade_order.dart';
-import '../cubit/order_ticket_cubit.dart';
-import '../cubit/order_ticket_state.dart';
+import 'package:trading_app_021/app/di/injection_container.dart';
+import 'package:trading_app_021/app/router/route_names.dart';
+import 'package:trading_app_021/app/theme/app_colors.dart';
+import 'package:trading_app_021/app/theme/app_dimensions.dart';
+import 'package:trading_app_021/app/theme/app_text_styles.dart';
+import 'package:trading_app_021/core/constants/stock_constants.dart';
+import 'package:trading_app_021/core/utils/app_snackbar.dart';
+import 'package:trading_app_021/core/utils/currency_formatter.dart';
+import 'package:trading_app_021/features/holdings/domain/entities/holding.dart';
+import 'package:trading_app_021/features/orders/domain/entities/trade_order.dart';
+import 'package:trading_app_021/features/orders/presentation/cubit/order_ticket_cubit.dart';
+import 'package:trading_app_021/features/orders/presentation/cubit/order_ticket_state.dart';
+import 'package:trading_app_021/shared/widgets/stock_symbol.dart';
 
 /// Upstox-style modal bottom sheet for selling a held stock directly from Portfolio.
 class SellOrderBottomSheet extends StatelessWidget {
@@ -80,11 +79,14 @@ class _SellBottomSheetBody extends StatelessWidget {
         if (state.status == OrderTicketStatus.success &&
             state.executedOrder != null) {
           final order = state.executedOrder!;
-          Navigator.of(context).pop();
-          parentRouterContext.push(
-            RoutePaths.orderConfirmationFor(order.id),
-            extra: order,
-          );
+          final router = GoRouter.of(parentRouterContext);
+          Navigator.of(context, rootNavigator: true).pop();
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            router.push(
+              RoutePaths.orderConfirmationFor(order.id),
+              extra: order,
+            );
+          });
         } else if (state.status == OrderTicketStatus.failure &&
             state.errorMessage != null) {
           AppSnackBar.show(context, state.errorMessage!, isError: true);

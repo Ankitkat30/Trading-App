@@ -11,6 +11,7 @@ abstract interface class AuthRepository {
     required bool biometricEnabled,
   });
   Future<void> setBiometricEnabled(bool enabled);
+  Future<bool> authenticateBiometrics({required String reason});
   Future<void> updatePin(String pinCode);
   Future<void> clearSession();
 }

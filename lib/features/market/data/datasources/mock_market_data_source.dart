@@ -1,6 +1,6 @@
-import '../../../../core/constants/stock_constants.dart';
-import '../../../../core/services/market_data_engine.dart';
-import '../../domain/entities/stock_price.dart';
+import 'package:trading_app_021/core/constants/stock_constants.dart';
+import 'package:trading_app_021/core/services/market_data_engine.dart';
+import 'package:trading_app_021/features/market/domain/entities/stock_price.dart';
 
 /// Data source backed by the centralized [MarketDataEngine].
 class MockMarketDataSource {

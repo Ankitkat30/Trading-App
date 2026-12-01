@@ -1,9 +1,9 @@
 import 'package:equatable/equatable.dart';
 
-import '../../../../core/constants/stock_constants.dart';
-import '../../../../core/utils/decimal_utils.dart';
-import '../../../market/domain/entities/stock_price.dart';
-import '../../domain/entities/trade_order.dart';
+import 'package:trading_app_021/core/constants/stock_constants.dart';
+import 'package:trading_app_021/core/utils/decimal_utils.dart';
+import 'package:trading_app_021/features/market/domain/entities/stock_price.dart';
+import 'package:trading_app_021/features/orders/domain/entities/trade_order.dart';
 
 enum OrderTicketStatus { initial, ready, submitting, success, failure }
 

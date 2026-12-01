@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/utils/validators.dart';
-import '../../domain/entities/watchlist.dart';
+import 'package:trading_app_021/core/utils/validators.dart';
+import 'package:trading_app_021/features/watchlist/domain/entities/watchlist.dart';
 
 /// Modal dialog for creating or renaming a watchlist.
 class WatchlistNameDialog {

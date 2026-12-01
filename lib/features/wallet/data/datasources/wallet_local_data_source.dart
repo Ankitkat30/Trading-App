@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/constants/app_constants.dart';
-import '../../../../core/services/persistence_service.dart';
+import 'package:trading_app_021/core/constants/app_constants.dart';
+import 'package:trading_app_021/core/services/persistence_service.dart';
 
 class WalletLocalDataSource {
   WalletLocalDataSource(this._persistence);

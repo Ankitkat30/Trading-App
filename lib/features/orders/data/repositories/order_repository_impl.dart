@@ -1,12 +1,13 @@
 import 'dart:async';
 
-import '../../../../core/error/app_exception.dart';
-import '../../../../core/error/error_handler.dart';
-import '../../../../shared/models/app_result.dart';
-import '../../domain/entities/trade_order.dart';
-import '../../domain/repositories/order_repository.dart';
-import '../datasources/order_local_data_source.dart';
-import '../models/trade_order_model.dart';
+import 'package:trading_app_021/core/error/app_exception.dart';
+import 'package:trading_app_021/core/error/error_handler.dart';
+import 'package:trading_app_021/features/orders/data/datasources/order_local_data_source.dart';
+import 'package:trading_app_021/features/orders/data/models/trade_order_model.dart';
+import 'package:trading_app_021/features/orders/domain/entities/trade_order.dart';
+import 'package:trading_app_021/features/orders/domain/repositories/order_repository.dart';
+import 'package:trading_app_021/features/orders/presentation/cubit/notification_state.dart';
+import 'package:trading_app_021/shared/models/app_result.dart';
 
 class OrderRepositoryImpl implements OrderRepository {
   OrderRepositoryImpl(this._localDataSource);
@@ -56,6 +57,14 @@ class OrderRepositoryImpl implements OrderRepository {
       return AppResultFailure(ErrorHandler.toFailure(e));
     }
   }
+
+  @override
+  List<TradeNotification> getNotifications() =>
+      _localDataSource.loadNotifications();
+
+  @override
+  Future<void> saveNotifications(List<TradeNotification> notifications) =>
+      _localDataSource.saveNotifications(notifications);
 
   Future<void> dispose() async {
     await _ordersController.close();

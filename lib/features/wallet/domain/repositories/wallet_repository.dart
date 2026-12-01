@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../shared/models/app_result.dart';
+import 'package:trading_app_021/shared/models/app_result.dart';
 
 /// Contract for managing the simulated trading wallet (in integer paise) and theme preference.
 abstract interface class WalletRepository {

@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/constants/market_constants.dart';
-import '../../domain/entities/stock_price.dart';
-import '../../domain/repositories/market_repository.dart';
-import '../../domain/usecases/get_stocks.dart';
-import '../../domain/usecases/watch_market_prices.dart';
-import 'market_state.dart';
+import 'package:trading_app_021/core/constants/market_constants.dart';
+import 'package:trading_app_021/features/market/domain/entities/stock_price.dart';
+import 'package:trading_app_021/features/market/domain/repositories/market_repository.dart';
+import 'package:trading_app_021/features/market/domain/usecases/get_stocks.dart';
+import 'package:trading_app_021/features/market/domain/usecases/watch_market_prices.dart';
+import 'package:trading_app_021/features/market/presentation/cubit/market_state.dart';
 
 /// Manages live market prices and stress-mode diagnostics for the app.
 class MarketCubit extends Cubit<MarketState> {

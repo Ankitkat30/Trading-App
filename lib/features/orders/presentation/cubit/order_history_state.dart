@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-import '../../domain/entities/trade_order.dart';
+import 'package:trading_app_021/features/orders/domain/entities/trade_order.dart';
 
 enum OrderHistoryStatus { initial, loading, loaded, error }
 

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_dimensions.dart';
-import '../../app/theme/app_text_styles.dart';
+import 'package:trading_app_021/app/theme/app_dimensions.dart';
+import 'package:trading_app_021/app/theme/app_text_styles.dart';
 
 /// Consistent section header with optional trailing action.
 class SectionHeader extends StatelessWidget {

@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/constants/app_constants.dart';
+import 'package:trading_app_021/core/constants/app_constants.dart';
 
 enum WalletStatus { initial, loading, loaded, error }
 

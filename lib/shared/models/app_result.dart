@@ -1,4 +1,4 @@
-import '../../core/error/app_failure.dart';
+import 'package:trading_app_021/core/error/app_failure.dart';
 
 /// Functional result wrapper for repository and use-case boundaries.
 sealed class AppResult<T> {

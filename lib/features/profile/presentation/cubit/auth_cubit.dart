@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/constants/app_constants.dart';
-import '../../domain/repositories/auth_repository.dart';
-import 'auth_state.dart';
+import 'package:trading_app_021/core/constants/app_constants.dart';
+import 'package:trading_app_021/features/profile/domain/repositories/auth_repository.dart';
+import 'package:trading_app_021/features/profile/presentation/cubit/auth_state.dart';
 
 /// Manages Upstox-style Phone + OTP login, Biometric/6-digit PIN setup,
 /// app-launch lock screen, and logout via [AuthRepository].
@@ -187,14 +187,56 @@ class AuthCubit extends Cubit<AuthState> {
     );
   }
 
-  void unlockWithBiometrics() {
-    emit(
-      state.copyWith(
-        status: AuthStatus.authenticated,
-        enteredPin: '',
-        clearError: true,
-      ),
+  Future<bool> authenticateAndSetBiometric(bool enable) async {
+    if (!enable) {
+      await _repository.setBiometricEnabled(false);
+      emit(state.copyWith(biometricEnabled: false, clearError: true));
+      return true;
+    }
+    final ok = await _repository.authenticateBiometrics(
+      reason: 'Verify biometrics to enable Face ID / Fingerprint unlock',
     );
+    if (ok) {
+      await _repository.setBiometricEnabled(true);
+      emit(state.copyWith(biometricEnabled: true, clearError: true));
+    }
+    return ok;
+  }
+
+  Future<bool> authenticateSetupBiometric(bool enable) async {
+    if (!enable) {
+      emit(state.copyWith(setupBiometricEnabled: false, clearError: true));
+      return true;
+    }
+    final ok = await _repository.authenticateBiometrics(
+      reason: 'Verify biometrics to enable Face ID / Fingerprint unlock',
+    );
+    if (ok) {
+      emit(state.copyWith(setupBiometricEnabled: true, clearError: true));
+    }
+    return ok;
+  }
+
+  Future<void> unlockWithBiometrics() async {
+    final ok = await _repository.authenticateBiometrics(
+      reason: 'Unlock 021 Trade',
+    );
+    if (ok) {
+      emit(
+        state.copyWith(
+          status: AuthStatus.authenticated,
+          enteredPin: '',
+          clearError: true,
+        ),
+      );
+    } else {
+      emit(
+        state.copyWith(
+          errorMessage:
+              'Biometric authentication cancelled or unavailable. Use your 6-digit PIN.',
+        ),
+      );
+    }
   }
 
   Future<void> logout() async {

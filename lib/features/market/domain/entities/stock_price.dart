@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
-import '../../../../core/utils/decimal_utils.dart';
-import '../../../../core/widgets/price_flash_widget.dart';
+import 'package:trading_app_021/core/utils/decimal_utils.dart';
+import 'package:trading_app_021/core/widgets/price_flash_widget.dart';
 
 /// Immutable real-time price snapshot for a single stock.
 class StockPrice extends Equatable {

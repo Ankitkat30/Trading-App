@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../app/theme/app_dimensions.dart';
-import '../../../../core/utils/app_snackbar.dart';
-import '../../../../core/utils/currency_formatter.dart';
-import '../../../wallet/presentation/cubit/wallet_cubit.dart';
+import 'package:trading_app_021/app/theme/app_dimensions.dart';
+import 'package:trading_app_021/core/utils/app_snackbar.dart';
+import 'package:trading_app_021/core/utils/currency_formatter.dart';
+import 'package:trading_app_021/features/wallet/presentation/cubit/wallet_cubit.dart';
 
 class _AddFundsState extends Equatable {
   const _AddFundsState({

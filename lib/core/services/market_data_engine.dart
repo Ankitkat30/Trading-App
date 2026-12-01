@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:collection';
 
-import '../../features/market/domain/entities/stock_price.dart';
-import '../constants/market_constants.dart';
-import '../constants/stock_constants.dart';
-import 'mock_market_feed.dart';
+import 'package:trading_app_021/core/constants/market_constants.dart';
+import 'package:trading_app_021/core/constants/stock_constants.dart';
+import 'package:trading_app_021/core/services/mock_market_feed.dart';
+import 'package:trading_app_021/features/market/domain/entities/stock_price.dart';
 
 /// Centralized real-time market data engine.
 ///

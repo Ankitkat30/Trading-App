@@ -1,16 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../core/constants/stock_constants.dart';
-import '../../../../core/utils/validators.dart';
-import '../../../holdings/domain/repositories/holdings_repository.dart';
-import '../../../market/domain/entities/stock_price.dart';
-import '../../../market/domain/repositories/market_repository.dart';
-import '../../../wallet/domain/repositories/wallet_repository.dart';
-import '../../domain/entities/trade_order.dart';
-import '../../domain/usecases/execute_order.dart';
-import 'order_ticket_state.dart';
+import 'package:trading_app_021/core/constants/stock_constants.dart';
+import 'package:trading_app_021/core/utils/validators.dart';
+import 'package:trading_app_021/features/holdings/domain/repositories/holdings_repository.dart';
+import 'package:trading_app_021/features/market/domain/entities/stock_price.dart';
+import 'package:trading_app_021/features/market/domain/repositories/market_repository.dart';
+import 'package:trading_app_021/features/orders/domain/entities/trade_order.dart';
+import 'package:trading_app_021/features/orders/domain/usecases/execute_order.dart';
+import 'package:trading_app_021/features/orders/presentation/cubit/order_ticket_state.dart';
+import 'package:trading_app_021/features/wallet/domain/repositories/wallet_repository.dart';
 
 /// Manages Buy/Sell order ticket state, live LTP subscription, validation, and atomic submission.
 class OrderTicketCubit extends Cubit<OrderTicketState> {

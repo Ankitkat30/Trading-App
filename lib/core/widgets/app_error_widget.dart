@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_colors.dart';
-import '../../app/theme/app_dimensions.dart';
+import 'package:trading_app_021/app/theme/app_colors.dart';
+import 'package:trading_app_021/app/theme/app_dimensions.dart';
 
 /// Reusable error state with optional retry action.
 class AppErrorWidget extends StatelessWidget {

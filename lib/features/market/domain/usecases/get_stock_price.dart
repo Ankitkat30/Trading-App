@@ -1,5 +1,5 @@
-import '../entities/stock_price.dart';
-import '../repositories/market_repository.dart';
+import 'package:trading_app_021/features/market/domain/entities/stock_price.dart';
+import 'package:trading_app_021/features/market/domain/repositories/market_repository.dart';
 
 class GetStockPrice {
   const GetStockPrice(this._repository);

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_dimensions.dart';
-import '../../app/theme/app_text_styles.dart';
+import 'package:trading_app_021/app/theme/app_dimensions.dart';
+import 'package:trading_app_021/app/theme/app_text_styles.dart';
 
 /// Displays a sleek stock monogram badge alongside its ticker symbol and company name.
 class StockSymbolHeader extends StatelessWidget {
@@ -65,22 +65,26 @@ class StockSymbolHeader extends StatelessWidget {
                   ),
                   if (sector != null) ...[
                     const SizedBox(width: AppDimensions.sm),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 2,
-                      ),
-                      decoration: BoxDecoration(
-                        color: theme.colorScheme.secondary.withValues(
-                          alpha: 0.08,
+                    Flexible(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 2,
                         ),
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: Text(
-                        sector!,
-                        style: AppTextStyles.labelBadge.copyWith(
-                          fontSize: 10,
-                          color: theme.colorScheme.secondary,
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.secondary.withValues(
+                            alpha: 0.08,
+                          ),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Text(
+                          sector!,
+                          style: AppTextStyles.labelBadge.copyWith(
+                            fontSize: 10,
+                            color: theme.colorScheme.secondary,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
                         ),
                       ),
                     ),

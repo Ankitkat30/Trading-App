@@ -2,12 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../core/constants/app_constants.dart';
-import '../../../../shared/models/app_result.dart';
-import '../../../holdings/domain/repositories/holdings_repository.dart';
-import '../../domain/repositories/wallet_repository.dart';
-import 'wallet_state.dart';
+import 'package:trading_app_021/core/constants/app_constants.dart';
+import 'package:trading_app_021/features/holdings/domain/repositories/holdings_repository.dart';
+import 'package:trading_app_021/features/wallet/domain/repositories/wallet_repository.dart';
+import 'package:trading_app_021/features/wallet/presentation/cubit/wallet_state.dart';
+import 'package:trading_app_021/shared/models/app_result.dart';
 
 /// Manages wallet balance, fund additions, demo reset, and persisted theme preference.
 class WalletCubit extends Cubit<WalletState> {

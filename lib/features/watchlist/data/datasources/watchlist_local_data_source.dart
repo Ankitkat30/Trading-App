@@ -1,6 +1,6 @@
-import '../../../../core/constants/app_constants.dart';
-import '../../../../core/services/persistence_service.dart';
-import '../models/watchlist_model.dart';
+import 'package:trading_app_021/core/constants/app_constants.dart';
+import 'package:trading_app_021/core/services/persistence_service.dart';
+import 'package:trading_app_021/features/watchlist/data/models/watchlist_model.dart';
 
 class WatchlistLocalDataSource {
   WatchlistLocalDataSource(this._persistence);

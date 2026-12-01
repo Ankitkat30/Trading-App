@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../features/holdings/presentation/pages/portfolio_page.dart';
-import '../../features/market/presentation/pages/market_overview_page.dart';
-import '../../features/orders/domain/entities/trade_order.dart';
-import '../../features/orders/presentation/pages/order_confirmation_page.dart';
-import '../../features/orders/presentation/pages/order_ticket_page.dart';
-import '../../features/orders/presentation/pages/orders_page.dart';
-import '../../features/profile/presentation/pages/app_lock_page.dart';
-import '../../features/profile/presentation/pages/login_page.dart';
-import '../../features/profile/presentation/pages/profile_page.dart';
-import '../../features/splash/presentation/pages/splash_page.dart';
-import '../../features/watchlist/presentation/pages/watchlist_page.dart';
-import '../../shared/widgets/app_bottom_navigation.dart';
-import 'route_names.dart';
+import 'package:trading_app_021/app/router/route_names.dart';
+import 'package:trading_app_021/features/holdings/presentation/pages/portfolio_page.dart';
+import 'package:trading_app_021/features/market/presentation/pages/market_overview_page.dart';
+import 'package:trading_app_021/features/market/presentation/pages/stock_detail_page.dart';
+import 'package:trading_app_021/features/orders/domain/entities/trade_order.dart';
+import 'package:trading_app_021/features/orders/presentation/pages/notifications_page.dart';
+import 'package:trading_app_021/features/orders/presentation/pages/order_confirmation_page.dart';
+import 'package:trading_app_021/features/orders/presentation/pages/order_ticket_page.dart';
+import 'package:trading_app_021/features/orders/presentation/pages/orders_page.dart';
+import 'package:trading_app_021/features/profile/presentation/pages/app_lock_page.dart';
+import 'package:trading_app_021/features/profile/presentation/pages/login_page.dart';
+import 'package:trading_app_021/features/profile/presentation/pages/profile_page.dart';
+import 'package:trading_app_021/features/splash/presentation/pages/splash_page.dart';
+import 'package:trading_app_021/features/watchlist/presentation/pages/watchlist_page.dart';
+import 'package:trading_app_021/shared/widgets/app_bottom_navigation.dart';
 
 /// Application router using [StatefulShellRoute.indexedStack] so switching tabs
 /// preserves scroll position and never restarts market subscriptions.
@@ -85,6 +86,15 @@ abstract final class AppRouter {
         ),
         GoRoute(
           parentNavigatorKey: rootNavigatorKey,
+          path: RoutePaths.stockDetail,
+          name: RouteNames.stockDetail,
+          builder: (context, state) {
+            final symbol = state.pathParameters['symbol'] ?? '';
+            return StockDetailPage(symbol: symbol);
+          },
+        ),
+        GoRoute(
+          parentNavigatorKey: rootNavigatorKey,
           path: RoutePaths.orderTicket,
           name: RouteNames.orderTicket,
           builder: (context, state) {
@@ -111,6 +121,12 @@ abstract final class AppRouter {
               initialOrder: extra is TradeOrder ? extra : null,
             );
           },
+        ),
+        GoRoute(
+          parentNavigatorKey: rootNavigatorKey,
+          path: RoutePaths.notifications,
+          name: RouteNames.notifications,
+          builder: (context, state) => const NotificationsPage(),
         ),
         GoRoute(
           parentNavigatorKey: rootNavigatorKey,

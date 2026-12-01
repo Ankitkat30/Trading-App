@@ -16,6 +16,7 @@ abstract final class AppConstants {
   static const String walletBalanceKey = 'wallet_balance_paise';
   static const String holdingsKey = 'holdings_list';
   static const String ordersKey = 'orders_list';
+  static const String notificationsKey = 'notifications_list';
 
   // SharedPreferences keys
   static const String themeModeKey = 'theme_mode';

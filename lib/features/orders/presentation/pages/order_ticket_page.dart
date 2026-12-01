@@ -2,22 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../../app/di/injection_container.dart';
-import '../../../../app/router/route_names.dart';
-import '../../../../app/theme/app_colors.dart';
-import '../../../../app/theme/app_dimensions.dart';
-import '../../../../app/theme/app_text_styles.dart';
-import '../../../../core/constants/stock_constants.dart';
-import '../../../../core/utils/app_snackbar.dart';
-import '../../../../core/utils/currency_formatter.dart';
-import '../../../../core/widgets/app_error_widget.dart';
-import '../../../../core/widgets/price_change_text.dart';
-import '../../../../core/widgets/price_flash_widget.dart';
-import '../../../../shared/widgets/stock_symbol.dart';
-import '../../domain/entities/trade_order.dart';
-import '../cubit/order_ticket_cubit.dart';
-import '../cubit/order_ticket_state.dart';
+import 'package:trading_app_021/app/di/injection_container.dart';
+import 'package:trading_app_021/app/router/route_names.dart';
+import 'package:trading_app_021/app/theme/app_colors.dart';
+import 'package:trading_app_021/app/theme/app_dimensions.dart';
+import 'package:trading_app_021/app/theme/app_text_styles.dart';
+import 'package:trading_app_021/core/constants/stock_constants.dart';
+import 'package:trading_app_021/core/utils/app_snackbar.dart';
+import 'package:trading_app_021/core/utils/currency_formatter.dart';
+import 'package:trading_app_021/core/widgets/app_error_widget.dart';
+import 'package:trading_app_021/core/widgets/price_change_text.dart';
+import 'package:trading_app_021/core/widgets/price_flash_widget.dart';
+import 'package:trading_app_021/features/orders/domain/entities/trade_order.dart';
+import 'package:trading_app_021/features/orders/presentation/cubit/order_ticket_cubit.dart';
+import 'package:trading_app_021/features/orders/presentation/cubit/order_ticket_state.dart';
+import 'package:trading_app_021/shared/widgets/stock_symbol.dart';
 
 /// Trading ticket screen for placing Buy and Sell orders with live LTP.
 class OrderTicketPage extends StatelessWidget {
@@ -76,7 +75,9 @@ class _OrderTicketView extends StatelessWidget {
       },
       child: Scaffold(
         appBar: AppBar(title: const Text('Place Order')),
-        body: BlocBuilder<OrderTicketCubit, OrderTicketState>(
+        body: SafeArea(
+          top: false,
+          child: BlocBuilder<OrderTicketCubit, OrderTicketState>(
           builder: (context, state) {
             final theme = Theme.of(context);
             final isDark = theme.brightness == Brightness.dark;
@@ -207,6 +208,7 @@ class _OrderTicketView extends StatelessWidget {
           },
         ),
       ),
+    ),
     );
   }
 }
@@ -355,12 +357,18 @@ class _SummaryRow extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: Theme.of(context).textTheme.bodyMedium),
-        Text(
-          value,
-          style: AppTextStyles.priceMedium.copyWith(
-            fontWeight: isBold ? FontWeight.w700 : FontWeight.w600,
-            color: valueColor,
+        Flexible(
+          child: Text(label, style: Theme.of(context).textTheme.bodyMedium),
+        ),
+        const SizedBox(width: AppDimensions.sm),
+        Flexible(
+          child: Text(
+            value,
+            textAlign: TextAlign.end,
+            style: AppTextStyles.priceMedium.copyWith(
+              fontWeight: isBold ? FontWeight.w700 : FontWeight.w600,
+              color: valueColor,
+            ),
           ),
         ),
       ],

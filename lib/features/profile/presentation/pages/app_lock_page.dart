@@ -2,17 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../../app/router/route_names.dart';
-import '../../../../app/theme/app_dimensions.dart';
-import '../../../../app/theme/app_text_styles.dart';
-import '../../../holdings/presentation/cubit/holdings_cubit.dart';
-import '../../../orders/presentation/cubit/order_history_cubit.dart';
-import '../../../wallet/presentation/cubit/wallet_cubit.dart';
-import '../../../watchlist/presentation/cubit/watchlist_cubit.dart';
-import '../cubit/auth_cubit.dart';
-import '../cubit/auth_state.dart';
-import '../widgets/biometric_prompt_dialog.dart';
+import 'package:trading_app_021/app/router/route_names.dart';
+import 'package:trading_app_021/app/theme/app_dimensions.dart';
+import 'package:trading_app_021/app/theme/app_text_styles.dart';
+import 'package:trading_app_021/features/holdings/presentation/cubit/holdings_cubit.dart';
+import 'package:trading_app_021/features/orders/presentation/cubit/notification_cubit.dart';
+import 'package:trading_app_021/features/orders/presentation/cubit/order_history_cubit.dart';
+import 'package:trading_app_021/features/profile/presentation/cubit/auth_cubit.dart';
+import 'package:trading_app_021/features/profile/presentation/cubit/auth_state.dart';
+import 'package:trading_app_021/features/wallet/presentation/cubit/wallet_cubit.dart';
+import 'package:trading_app_021/features/watchlist/presentation/cubit/watchlist_cubit.dart';
 
 /// Upstox-style modern app lock screen with native 6-digit PIN input,
 /// Forgot PIN (OTP reset), Biometric unlock, and Switch Account.
@@ -32,6 +31,7 @@ class AppLockPage extends StatelessWidget {
           context.read<WalletCubit>().initialize();
           context.read<HoldingsCubit>().initialize();
           context.read<OrderHistoryCubit>().loadOrders();
+          context.read<NotificationCubit>().initialize();
           context.go(RoutePaths.market);
         } else if (state.status == AuthStatus.loggedOut ||
             state.status == AuthStatus.otpSent) {
@@ -137,15 +137,8 @@ class AppLockPage extends StatelessWidget {
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          onPressed: () async {
-                            final verified =
-                                await BiometricPromptDialog.showUnlockPrompt(
-                                  context,
-                                );
-                            if (verified && context.mounted) {
-                              context.read<AuthCubit>().unlockWithBiometrics();
-                            }
-                          },
+                          onPressed: () =>
+                              context.read<AuthCubit>().unlockWithBiometrics(),
                           icon: const Icon(Icons.fingerprint_rounded),
                           label: const Text('Unlock with Biometrics'),
                         ),

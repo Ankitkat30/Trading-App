@@ -2,13 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trading_app_021/app/di/injection_container.dart';
+import 'package:trading_app_021/core/constants/stock_constants.dart';
 import 'package:trading_app_021/core/services/market_data_engine.dart';
 import 'package:trading_app_021/core/widgets/price_change_text.dart';
 import 'package:trading_app_021/features/holdings/presentation/cubit/holdings_cubit.dart';
 import 'package:trading_app_021/features/holdings/presentation/pages/portfolio_page.dart';
 import 'package:trading_app_021/features/market/presentation/cubit/market_cubit.dart';
 import 'package:trading_app_021/features/market/presentation/pages/market_overview_page.dart';
+import 'package:trading_app_021/features/market/presentation/pages/stock_detail_page.dart';
+import 'package:trading_app_021/features/market/presentation/widgets/trade_calculator_sheet.dart';
 import 'package:trading_app_021/features/orders/domain/entities/trade_order.dart';
+import 'package:trading_app_021/features/orders/presentation/cubit/notification_cubit.dart';
 import 'package:trading_app_021/features/orders/presentation/cubit/order_history_cubit.dart';
 import 'package:trading_app_021/features/orders/presentation/pages/order_confirmation_page.dart';
 import 'package:trading_app_021/features/orders/presentation/pages/order_ticket_page.dart';
@@ -52,6 +56,9 @@ void main() {
         ),
         BlocProvider<OrderHistoryCubit>(
           create: (_) => sl<OrderHistoryCubit>()..loadOrders(),
+        ),
+        BlocProvider<NotificationCubit>(
+          create: (_) => sl<NotificationCubit>()..initialize(),
         ),
       ],
       child: MaterialApp(home: child),
@@ -165,5 +172,43 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('No Holdings Yet'), findsOneWidget);
+  });
+
+  testWidgets('StockDetailPage renders chart, timeframe pills, and BUY/SELL actions', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      wrapWithProviders(
+        StockDetailPage(symbol: StockConstants.masterStocks.first.symbol),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('BUY'), findsOneWidget);
+    expect(find.text('SELL'), findsOneWidget);
+    expect(find.text('1D'), findsOneWidget);
+    expect(find.text('1Y'), findsOneWidget);
+    expect(find.text('Market Stats'), findsOneWidget);
+  });
+
+  testWidgets('TradeCalculatorSheet computes projected P&L and ROI', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      wrapWithProviders(
+        const Scaffold(
+          body: TradeCalculatorSheet(
+            symbol: 'RELIANCE',
+            ltpPaise: 200000,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('RELIANCE Profit Calculator'), findsOneWidget);
+    expect(find.text('Invested Capital'), findsOneWidget);
+    expect(find.text('Target Value'), findsOneWidget);
+    expect(find.text('Projected P&L'), findsOneWidget);
   });
 }

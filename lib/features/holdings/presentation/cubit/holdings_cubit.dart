@@ -1,13 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../core/constants/stock_constants.dart';
-import '../../../market/domain/entities/stock_price.dart';
-import '../../../market/domain/repositories/market_repository.dart';
-import '../../domain/entities/holding.dart';
-import '../../domain/repositories/holdings_repository.dart';
-import 'holdings_state.dart';
+import 'package:trading_app_021/core/constants/stock_constants.dart';
+import 'package:trading_app_021/features/holdings/domain/entities/holding.dart';
+import 'package:trading_app_021/features/holdings/domain/repositories/holdings_repository.dart';
+import 'package:trading_app_021/features/holdings/presentation/cubit/holdings_state.dart';
+import 'package:trading_app_021/features/market/domain/entities/stock_price.dart';
+import 'package:trading_app_021/features/market/domain/repositories/market_repository.dart';
 
 /// Manages portfolio holdings, real-time aggregate P&L, and deterministic sorting.
 class HoldingsCubit extends Cubit<HoldingsState> {

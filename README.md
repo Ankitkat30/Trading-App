@@ -12,16 +12,17 @@ A production-quality Flutter trading application built with **Clean Architecture
 
 ## 2. Features
 
-- **Live Market Overview**: Real-time price updates for all 10 stocks, market breadth summary (advancers/decliners), live ticks/sec counter, green/red directional flash animations, and a **Stress 50+** toggle for 60+ ticks/sec stress testing.
+- **Live Market Overview & Stock Detail Chart**: Real-time price updates for all 10 stocks, market breadth summary (advancers/decliners), live ticks/sec counter, green/red directional flash animations, and a **Stress 50+** toggle for 60+ ticks/sec stress testing. Tapping any stock opens `StockDetailPage` (`/stock/:symbol`) featuring an interactive `CustomPainter` price chart (`1D`, `1W`, `1M`, `1Y` timeframes + touch scrubbing), Market Stats, Your Position card, and an Upstox-style **Profit & ROI Calculator** (`TradeCalculatorSheet`).
 - **Multi-Watchlist Management**: Create, rename, and delete watchlists with confirmation; add stocks from the 10-stock picker (duplicate prevention per watchlist, allowed across different watchlists); drag-and-drop reordering with immediate persistence; symbol-keyed rows.
 - **Buy/Sell Order Ticket & Confirmation**: Live-updating LTP and estimated order value, strict whole-number quantity validation, atomic execution across Wallet, Holdings, and Orders with rollback on failure, duplicate-submit protection, and a full Order Confirmation screen.
-- **Holdings / Portfolio**: Real-time unrealized P&L per holding and aggregate portfolio summary (Invested, Current Value, Total Unrealized P&L, P&L %), deterministic sorting (P&L descending, Symbol, Market Value), and automatic removal when quantity reaches zero.
+- **Holdings / Portfolio**: Real-time unrealized P&L per holding and aggregate portfolio summary (Invested, Current Value, Total Unrealized P&L, P&L %), deterministic sorting via bottom sheet (P&L descending, Symbol, Market Value), and automatic removal when quantity reaches zero.
 - **Order History & Wallet**: Persistent executed order ledger with drill-down details and a simulated INR wallet (`₹10,00,000.00` initial balance) with **Add Funds** support in Profile.
+- **In-App Trade Notifications**: Real-time top slide-down execution banner on Buy/Sell orders (swipeable to dismiss), Notification Bell with live unread badge, dedicated `NotificationsPage` (auto-marks all read on open), and phone-scoped notification persistence.
 - **Upstox-Style Onboarding, Profile & Phone-Scoped Persistence**:
-  - 10-digit Indian mobile login -> Demo OTP (`123456`) -> 6-digit Trading PIN setup & optional Biometric unlock.
-  - App-reopen lock screen (`AppLockPage`) with Forgot PIN (OTP reset) and Biometric verification dialog.
-  - Data (Watchlists, Wallet, Holdings, Orders) is persisted per phone number across restarts and logouts.
-- **NSE / BSE Exchange Selector & Themes**: Switch between `NSE` / `BSE` in Market, plus Light & Dark themes with Poppins typography and tabular numerals (`FontFeature.tabularFigures()`).
+  - 10-digit Indian mobile login -> Demo OTP (`123456`) -> 6-digit Trading PIN setup & real device Biometric unlock (`local_auth`: Face ID / Touch ID / Android BiometricPrompt).
+  - App-reopen lock screen (`AppLockPage`) with native 6-digit PIN input, Forgot PIN (OTP reset), and real Biometric unlock.
+  - All user data (Watchlists, Wallet, Holdings, Orders, Notifications) is persisted per phone number across restarts and logouts.
+- **NSE / BSE Exchange Selector, Branding & Themes**: Switch between `NSE` / `BSE` in Market, custom `021 Trade` app icon and branded launch splash, Light & Dark themes with compact Poppins typography and tabular numerals (`FontFeature.tabularFigures()`), and edge-to-edge system navigation bar matching.
 
 ---
 
@@ -35,6 +36,7 @@ A production-quality Flutter trading application built with **Clean Architecture
 | Navigation | `go_router` (`StatefulShellRoute.indexedStack`) |
 | Local Persistence | `hive_flutter` (JSON boxes) & `shared_preferences` (UI settings) |
 | Formatting | `intl` (`en_IN` Indian numbering format) |
+| Biometrics | `local_auth` (Face ID, Touch ID, Android BiometricPrompt) |
 | Testing | `flutter_test`, `integration_test`, `mocktail`, `bloc_test` |
 | Static Analysis | `flutter_lints` |
 
@@ -71,6 +73,7 @@ lib/
 │   ├── constants/
 │   ├── error/
 │   ├── services/
+│   │   ├── biometric_service.dart
 │   │   ├── market_data_engine.dart
 │   │   ├── mock_market_feed.dart
 │   │   └── persistence_service.dart
@@ -115,7 +118,7 @@ MockMarketFeed ──► MarketDataEngine (Single Source of Truth)
 
 ## 7. State Management Approach
 
-- Separate Cubits per feature (`MarketCubit`, `WatchlistCubit`, `OrderTicketCubit`, `HoldingsCubit`, `WalletCubit`, `OrderHistoryCubit`).
+- Separate Cubits per feature (`MarketCubit`, `StockDetailCubit`, `WatchlistCubit`, `OrderTicketCubit`, `HoldingsCubit`, `WalletCubit`, `OrderHistoryCubit`, `NotificationCubit`, `AuthCubit`).
 - Immutable `Equatable` states with `List.unmodifiable` / `Map.unmodifiable`.
 - Selective subscriptions via `BlocSelector` keyed by `stock.symbol` so only the affected stock row rebuilds on a tick.
 
@@ -183,7 +186,7 @@ flutter test integration_test/app_flow_test.dart
 
 ## 14. Screenshots & Walkthrough Video
 
-- **Walkthrough Video**: [Watch End-to-End Demo on Google Drive](https://drive.google.com/file/d/1Asd6R4Y6gyRe8Ermws0voclgBCbjp4zQ/view?usp=sharing)
+- **Walkthrough Video**: [Watch End-to-End Demo on Google Drive](https://drive.google.com/file/d/1k3ghuBgQOe1kU2P0W8zbP4_qye_g5lih/view?usp=sharing)
 
 | Screen 1 | Screen 2 | Screen 3 | Screen 4 |
 | :---: | :---: | :---: | :---: |
@@ -201,8 +204,9 @@ flutter test integration_test/app_flow_test.dart
 
 ## 15. Known Limitations
 
-- Market prices are simulated locally via `MockMarketFeed` and reset to `StockConstants.masterStocks` initial prices on app restart (while wallet, holdings, watchlists, and order history persist).
+- Market prices are simulated locally via `MockMarketFeed` and reset to `StockConstants.masterStocks` initial prices on app restart (while watchlists, wallet, holdings, orders, and notifications persist per phone number).
 - All orders execute as market orders at the current `MarketDataEngine` LTP.
+- Device biometrics (`local_auth`) require enrolled Face ID / Touch ID / fingerprint on a physical device or configured emulator; simulators without enrolled biometrics fall back cleanly to the 6-digit PIN.
 
 ---
 

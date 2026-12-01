@@ -2,19 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../../app/router/route_names.dart';
-import '../../../../app/theme/app_colors.dart';
-import '../../../../app/theme/app_dimensions.dart';
-import '../../../../app/theme/app_text_styles.dart';
-import '../../../../core/constants/app_constants.dart';
-import '../../../holdings/presentation/cubit/holdings_cubit.dart';
-import '../../../orders/presentation/cubit/order_history_cubit.dart';
-import '../../../wallet/presentation/cubit/wallet_cubit.dart';
-import '../../../watchlist/presentation/cubit/watchlist_cubit.dart';
-import '../cubit/auth_cubit.dart';
-import '../cubit/auth_state.dart';
-import '../widgets/biometric_prompt_dialog.dart';
+import 'package:trading_app_021/app/router/route_names.dart';
+import 'package:trading_app_021/app/theme/app_colors.dart';
+import 'package:trading_app_021/app/theme/app_dimensions.dart';
+import 'package:trading_app_021/app/theme/app_text_styles.dart';
+import 'package:trading_app_021/core/constants/app_constants.dart';
+import 'package:trading_app_021/core/utils/app_snackbar.dart';
+import 'package:trading_app_021/features/holdings/presentation/cubit/holdings_cubit.dart';
+import 'package:trading_app_021/features/orders/presentation/cubit/notification_cubit.dart';
+import 'package:trading_app_021/features/orders/presentation/cubit/order_history_cubit.dart';
+import 'package:trading_app_021/features/profile/presentation/cubit/auth_cubit.dart';
+import 'package:trading_app_021/features/profile/presentation/cubit/auth_state.dart';
+import 'package:trading_app_021/features/wallet/presentation/cubit/wallet_cubit.dart';
+import 'package:trading_app_021/features/watchlist/presentation/cubit/watchlist_cubit.dart';
 
 /// Multi-step Upstox-style onboarding/login flow:
 /// 1. 10-digit Indian Mobile Number
@@ -33,6 +33,7 @@ class LoginPage extends StatelessWidget {
           context.read<WalletCubit>().initialize();
           context.read<HoldingsCubit>().initialize();
           context.read<OrderHistoryCubit>().loadOrders();
+          context.read<NotificationCubit>().initialize();
           context.go(RoutePaths.market);
         }
       },
@@ -297,15 +298,15 @@ class _SecuritySetupStep extends StatelessWidget {
                 ),
                 value: bioEnabled,
                 onChanged: (val) async {
-                  if (!val) {
-                    context.read<AuthCubit>().setSetupBiometric(false);
-                    return;
-                  }
-                  final verified = await BiometricPromptDialog.showEnablePrompt(
-                    context,
-                  );
-                  if (verified && context.mounted) {
-                    context.read<AuthCubit>().setSetupBiometric(true);
+                  final ok = await context
+                      .read<AuthCubit>()
+                      .authenticateSetupBiometric(val);
+                  if (val && !ok && context.mounted) {
+                    AppSnackBar.show(
+                      context,
+                      'Biometric authentication failed or unavailable on this device',
+                      isError: true,
+                    );
                   }
                 },
               ),

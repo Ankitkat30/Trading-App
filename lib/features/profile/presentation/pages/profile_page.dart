@@ -1,23 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../../app/router/route_names.dart';
-import '../../../../app/theme/app_colors.dart';
-import '../../../../app/theme/app_dimensions.dart';
-import '../../../../app/theme/app_text_styles.dart';
-import '../../../../core/utils/app_snackbar.dart';
-import '../../../../core/utils/currency_formatter.dart';
-import '../../../../core/widgets/app_confirm_dialog.dart';
-import '../../../market/presentation/cubit/market_cubit.dart';
-import '../../../market/presentation/cubit/market_state.dart';
-import '../../../wallet/presentation/cubit/wallet_cubit.dart';
-import '../../../wallet/presentation/cubit/wallet_state.dart';
-import '../cubit/auth_cubit.dart';
-import '../cubit/auth_state.dart';
-import '../widgets/add_funds_bottom_sheet.dart';
-import '../widgets/biometric_prompt_dialog.dart';
-import '../widgets/pin_setup_dialog.dart';
+import 'package:trading_app_021/app/router/route_names.dart';
+import 'package:trading_app_021/app/theme/app_colors.dart';
+import 'package:trading_app_021/app/theme/app_dimensions.dart';
+import 'package:trading_app_021/app/theme/app_text_styles.dart';
+import 'package:trading_app_021/core/utils/app_snackbar.dart';
+import 'package:trading_app_021/core/utils/currency_formatter.dart';
+import 'package:trading_app_021/core/widgets/app_confirm_dialog.dart';
+import 'package:trading_app_021/features/market/presentation/cubit/market_cubit.dart';
+import 'package:trading_app_021/features/market/presentation/cubit/market_state.dart';
+import 'package:trading_app_021/features/profile/presentation/cubit/auth_cubit.dart';
+import 'package:trading_app_021/features/profile/presentation/cubit/auth_state.dart';
+import 'package:trading_app_021/features/profile/presentation/widgets/add_funds_bottom_sheet.dart';
+import 'package:trading_app_021/features/profile/presentation/widgets/pin_setup_dialog.dart';
+import 'package:trading_app_021/features/wallet/presentation/cubit/wallet_cubit.dart';
+import 'package:trading_app_021/features/wallet/presentation/cubit/wallet_state.dart';
 
 /// Upstox-style trader profile, funds, security (Biometric/PIN), and logout screen.
 class ProfilePage extends StatelessWidget {
@@ -193,16 +191,18 @@ class ProfilePage extends StatelessWidget {
   }
 
   Future<void> _toggleBiometric(BuildContext context, bool enable) async {
-    if (!enable) {
-      await context.read<AuthCubit>().setBiometricEnabled(false);
-      return;
-    }
-    final verified = await BiometricPromptDialog.showEnablePrompt(context);
-    if (verified && context.mounted) {
-      await context.read<AuthCubit>().setBiometricEnabled(true);
-      if (context.mounted) {
-        AppSnackBar.show(context, 'Biometric unlock enabled');
-      }
+    final ok = await context.read<AuthCubit>().authenticateAndSetBiometric(
+      enable,
+    );
+    if (!context.mounted) return;
+    if (enable && ok) {
+      AppSnackBar.show(context, 'Biometric unlock enabled');
+    } else if (enable && !ok) {
+      AppSnackBar.show(
+        context,
+        'Biometric authentication failed or unavailable on this device',
+        isError: true,
+      );
     }
   }
 

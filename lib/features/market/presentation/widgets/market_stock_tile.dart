@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../app/theme/app_dimensions.dart';
-import '../../../../app/theme/app_text_styles.dart';
-import '../../../../core/constants/stock_constants.dart';
-import '../../../../core/utils/currency_formatter.dart';
-import '../../../../core/utils/date_formatter.dart';
-import '../../../../core/widgets/price_change_text.dart';
-import '../../../../core/widgets/price_flash_widget.dart';
-import '../../../../shared/widgets/stock_symbol.dart';
-import '../../domain/entities/stock_price.dart';
-import '../cubit/market_cubit.dart';
-import '../cubit/market_state.dart';
+import 'package:trading_app_021/app/theme/app_dimensions.dart';
+import 'package:trading_app_021/app/theme/app_text_styles.dart';
+import 'package:trading_app_021/core/constants/stock_constants.dart';
+import 'package:trading_app_021/core/utils/currency_formatter.dart';
+import 'package:trading_app_021/core/utils/date_formatter.dart';
+import 'package:trading_app_021/core/widgets/price_change_text.dart';
+import 'package:trading_app_021/core/widgets/price_flash_widget.dart';
+import 'package:trading_app_021/features/market/domain/entities/stock_price.dart';
+import 'package:trading_app_021/features/market/presentation/cubit/market_cubit.dart';
+import 'package:trading_app_021/features/market/presentation/cubit/market_state.dart';
+import 'package:trading_app_021/shared/widgets/stock_symbol.dart';
 
 /// Individual stock row that selectively subscribes only to its own [StockPrice].
 class MarketStockTile extends StatelessWidget {
@@ -78,29 +77,40 @@ class MarketStockTile extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(width: AppDimensions.md),
-                    PriceFlashWidget(
-                      direction: direction,
-                      tickKey: tickKey,
-                      borderRadius: BorderRadius.circular(6),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 6,
-                          vertical: 2,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text(
-                              CurrencyFormatter.formatInr(ltpPaise),
-                              style: AppTextStyles.priceMedium,
-                            ),
-                            const SizedBox(height: 2),
-                            PriceChangeText(
-                              changePaise: changePaise,
-                              changeBps: changeBps,
-                            ),
-                          ],
+                    const SizedBox(width: AppDimensions.sm),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 145),
+                      child: PriceFlashWidget(
+                        direction: direction,
+                        tickKey: tickKey,
+                        borderRadius: BorderRadius.circular(6),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 2,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerRight,
+                                child: Text(
+                                  CurrencyFormatter.formatInr(ltpPaise),
+                                  style: AppTextStyles.priceMedium,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerRight,
+                                child: PriceChangeText(
+                                  changePaise: changePaise,
+                                  changeBps: changeBps,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

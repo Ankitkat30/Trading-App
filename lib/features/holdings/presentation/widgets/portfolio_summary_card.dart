@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../../app/theme/app_colors.dart';
-import '../../../../app/theme/app_dimensions.dart';
-import '../../../../app/theme/app_text_styles.dart';
-import '../../../../core/utils/currency_formatter.dart';
-import '../cubit/holdings_state.dart';
+import 'package:trading_app_021/app/theme/app_colors.dart';
+import 'package:trading_app_021/app/theme/app_dimensions.dart';
+import 'package:trading_app_021/app/theme/app_text_styles.dart';
+import 'package:trading_app_021/core/utils/currency_formatter.dart';
+import 'package:trading_app_021/features/holdings/presentation/cubit/holdings_state.dart';
 
 /// Institutional gradient summary card displaying invested, current value, and unrealized P&L.
 class PortfolioSummaryCard extends StatelessWidget {

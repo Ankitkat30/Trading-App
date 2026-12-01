@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../app/router/route_names.dart';
-import '../../../../app/theme/app_colors.dart';
-import '../../../../app/theme/app_text_styles.dart';
-import '../../../../core/constants/app_constants.dart';
-import '../../../profile/presentation/cubit/auth_cubit.dart';
-import '../../../profile/presentation/cubit/auth_state.dart';
+import 'package:trading_app_021/app/router/route_names.dart';
+import 'package:trading_app_021/app/theme/app_colors.dart';
+import 'package:trading_app_021/app/theme/app_text_styles.dart';
+import 'package:trading_app_021/core/constants/app_constants.dart';
+import 'package:trading_app_021/features/profile/presentation/cubit/auth_cubit.dart';
+import 'package:trading_app_021/features/profile/presentation/cubit/auth_state.dart';
 
 /// Branded splash screen with declarative entrance animation and auto-navigation.
 class SplashPage extends StatelessWidget {

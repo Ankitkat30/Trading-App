@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../../app/router/route_names.dart';
-import '../../../../app/theme/app_dimensions.dart';
-import '../../../../core/constants/stock_constants.dart';
-import '../../../../core/widgets/app_empty_state.dart';
-import '../../../../core/widgets/app_error_widget.dart';
-import '../../../../core/widgets/app_loader.dart';
-import '../../../wallet/presentation/cubit/wallet_cubit.dart';
-import '../../../wallet/presentation/widgets/wallet_balance_chip.dart';
-import '../cubit/market_cubit.dart';
-import '../cubit/market_state.dart';
-import '../widgets/market_stock_tile.dart';
-import '../widgets/market_summary_header.dart';
-import '../widgets/stock_quote_bottom_sheet.dart';
+import 'package:trading_app_021/app/router/route_names.dart';
+import 'package:trading_app_021/app/theme/app_dimensions.dart';
+import 'package:trading_app_021/core/constants/stock_constants.dart';
+import 'package:trading_app_021/core/widgets/app_empty_state.dart';
+import 'package:trading_app_021/core/widgets/app_error_widget.dart';
+import 'package:trading_app_021/core/widgets/app_loader.dart';
+import 'package:trading_app_021/features/market/presentation/cubit/market_cubit.dart';
+import 'package:trading_app_021/features/market/presentation/cubit/market_state.dart';
+import 'package:trading_app_021/features/market/presentation/widgets/market_stock_tile.dart';
+import 'package:trading_app_021/features/market/presentation/widgets/market_summary_header.dart';
+import 'package:trading_app_021/features/orders/presentation/cubit/notification_cubit.dart';
+import 'package:trading_app_021/features/orders/presentation/cubit/notification_state.dart';
+import 'package:trading_app_021/features/wallet/presentation/cubit/wallet_cubit.dart';
+import 'package:trading_app_021/features/wallet/presentation/widgets/wallet_balance_chip.dart';
 
 /// Live Market Overview screen displaying all 10 NSE stocks.
 class MarketOverviewPage extends StatelessWidget {
@@ -37,6 +37,23 @@ class MarketOverviewPage extends StatelessWidget {
             ),
             onPressed: () {
               context.read<WalletCubit>().toggleTheme();
+            },
+          ),
+          BlocSelector<NotificationCubit, NotificationState, int>(
+            selector: (state) => state.unreadCount,
+            builder: (context, unread) {
+              return IconButton(
+                tooltip: 'Notifications',
+                icon: Badge.count(
+                  count: unread,
+                  isLabelVisible: unread > 0,
+                  child: const Icon(Icons.notifications_outlined),
+                ),
+                onPressed: () {
+                  context.read<NotificationCubit>().markAllRead();
+                  context.push(RoutePaths.notifications);
+                },
+              );
             },
           ),
           IconButton(
@@ -93,16 +110,8 @@ class _MarketLoadedBody extends StatelessWidget {
               return MarketStockTile(
                 key: ValueKey(stock.symbol),
                 stock: stock,
-                onTap: () => showModalBottomSheet<void>(
-                  context: context,
-                  useRootNavigator: true,
-                  isScrollControlled: true,
-                  useSafeArea: true,
-                  builder: (_) => StockQuoteBottomSheet(
-                    stock: stock,
-                    parentRouterContext: context,
-                  ),
-                ),
+                onTap: () =>
+                    context.push(RoutePaths.stockDetailFor(stock.symbol)),
               );
             },
           ),

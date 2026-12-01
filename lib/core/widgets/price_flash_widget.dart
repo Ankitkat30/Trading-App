@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_colors.dart';
-import '../constants/market_constants.dart';
+import 'package:trading_app_021/app/theme/app_colors.dart';
+import 'package:trading_app_021/core/constants/market_constants.dart';
 
 /// Direction of the most recent price tick.
 enum PriceDirection { up, down, neutral }

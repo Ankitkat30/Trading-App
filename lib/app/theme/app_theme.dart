@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'app_colors.dart';
-import 'app_dimensions.dart';
+import 'package:trading_app_021/app/theme/app_colors.dart';
+import 'package:trading_app_021/app/theme/app_dimensions.dart';
 
 /// Light and Dark Material 3 themes for 021 Trade.
 abstract final class AppTheme {
@@ -20,6 +20,7 @@ abstract final class AppTheme {
       brightness: Brightness.light,
       colorScheme: colorScheme,
       fontFamily: 'Poppins',
+      textTheme: _compactTextTheme(Brightness.light),
       scaffoldBackgroundColor: AppColors.lightScaffold,
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.lightSurface,
@@ -29,10 +30,10 @@ abstract final class AppTheme {
         centerTitle: false,
         titleTextStyle: TextStyle(
           fontFamily: 'Poppins',
-          fontSize: 20,
-          fontWeight: FontWeight.w700,
+          fontSize: 17,
+          fontWeight: FontWeight.w600,
           color: AppColors.lightTextPrimary,
-          letterSpacing: -0.3,
+          letterSpacing: -0.2,
         ),
       ),
       cardTheme: CardThemeData(
@@ -117,6 +118,7 @@ abstract final class AppTheme {
       brightness: Brightness.dark,
       colorScheme: colorScheme,
       fontFamily: 'Poppins',
+      textTheme: _compactTextTheme(Brightness.dark),
       scaffoldBackgroundColor: AppColors.darkScaffold,
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.darkSurface,
@@ -126,10 +128,10 @@ abstract final class AppTheme {
         centerTitle: false,
         titleTextStyle: TextStyle(
           fontFamily: 'Poppins',
-          fontSize: 20,
-          fontWeight: FontWeight.w700,
+          fontSize: 17,
+          fontWeight: FontWeight.w600,
           color: AppColors.darkTextPrimary,
-          letterSpacing: -0.3,
+          letterSpacing: -0.2,
         ),
       ),
       cardTheme: CardThemeData(
@@ -198,6 +200,48 @@ abstract final class AppTheme {
             width: 1.5,
           ),
         ),
+      ),
+    );
+  }
+
+  static TextTheme _compactTextTheme(Brightness brightness) {
+    final color = brightness == Brightness.dark
+        ? AppColors.darkTextPrimary
+        : AppColors.lightTextPrimary;
+    final secondary = brightness == Brightness.dark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
+
+    return TextTheme(
+      titleLarge: TextStyle(
+        fontSize: 17,
+        fontWeight: FontWeight.w600,
+        color: color,
+      ),
+      titleMedium: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        color: color,
+      ),
+      titleSmall: TextStyle(
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+        color: color,
+      ),
+      bodyLarge: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w400,
+        color: color,
+      ),
+      bodyMedium: TextStyle(
+        fontSize: 13,
+        fontWeight: FontWeight.w400,
+        color: color,
+      ),
+      bodySmall: TextStyle(
+        fontSize: 11.5,
+        fontWeight: FontWeight.w400,
+        color: secondary,
       ),
     );
   }

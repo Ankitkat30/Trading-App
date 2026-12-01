@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../domain/entities/watchlist.dart';
-import '../../domain/repositories/watchlist_repository.dart';
-import 'watchlist_state.dart';
+import 'package:trading_app_021/features/watchlist/domain/entities/watchlist.dart';
+import 'package:trading_app_021/features/watchlist/domain/repositories/watchlist_repository.dart';
+import 'package:trading_app_021/features/watchlist/presentation/cubit/watchlist_state.dart';
 
 /// Manages multiple watchlists, CRUD operations, stock membership, and ordering.
 class WatchlistCubit extends Cubit<WatchlistState> {

@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../domain/entities/trade_order.dart';
-import '../../domain/repositories/order_repository.dart';
-import 'order_history_state.dart';
+import 'package:trading_app_021/features/orders/domain/entities/trade_order.dart';
+import 'package:trading_app_021/features/orders/domain/repositories/order_repository.dart';
+import 'package:trading_app_021/features/orders/presentation/cubit/order_history_state.dart';
 
 /// Manages executed order history state and live updates.
 class OrderHistoryCubit extends Cubit<OrderHistoryState> {

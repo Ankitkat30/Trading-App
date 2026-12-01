@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_colors.dart';
-import '../../app/theme/app_text_styles.dart';
-import '../utils/currency_formatter.dart';
+import 'package:trading_app_021/app/theme/app_colors.dart';
+import 'package:trading_app_021/app/theme/app_text_styles.dart';
+import 'package:trading_app_021/core/utils/currency_formatter.dart';
 
 /// Displays absolute change and percentage change with green/red semantics.
 class PriceChangeText extends StatelessWidget {
@@ -50,9 +50,13 @@ class PriceChangeText extends StatelessWidget {
             color: color,
           ),
         ],
-        Text(
-          '$changeStr ($pctStr)',
-          style: AppTextStyles.priceSmall.copyWith(color: color),
+        Flexible(
+          child: Text(
+            '$changeStr ($pctStr)',
+            style: AppTextStyles.priceSmall.copyWith(color: color),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
       ],
     );

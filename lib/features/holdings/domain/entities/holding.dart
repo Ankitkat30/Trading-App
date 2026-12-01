@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-import '../../../../core/utils/decimal_utils.dart';
+import 'package:trading_app_021/core/utils/decimal_utils.dart';
 
 /// Immutable portfolio holding for a single stock.
 class Holding extends Equatable {

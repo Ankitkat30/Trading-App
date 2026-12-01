@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import '../../../../core/error/app_exception.dart';
-import '../../../../core/error/error_handler.dart';
-import '../../../../core/utils/decimal_utils.dart';
-import '../../../../shared/models/app_result.dart';
-import '../../domain/entities/holding.dart';
-import '../../domain/repositories/holdings_repository.dart';
-import '../datasources/holdings_local_data_source.dart';
-import '../models/holding_model.dart';
+import 'package:trading_app_021/core/error/app_exception.dart';
+import 'package:trading_app_021/core/error/error_handler.dart';
+import 'package:trading_app_021/core/utils/decimal_utils.dart';
+import 'package:trading_app_021/features/holdings/data/datasources/holdings_local_data_source.dart';
+import 'package:trading_app_021/features/holdings/data/models/holding_model.dart';
+import 'package:trading_app_021/features/holdings/domain/entities/holding.dart';
+import 'package:trading_app_021/features/holdings/domain/repositories/holdings_repository.dart';
+import 'package:trading_app_021/shared/models/app_result.dart';
 
 class HoldingsRepositoryImpl implements HoldingsRepository {
   HoldingsRepositoryImpl(this._localDataSource);

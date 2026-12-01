@@ -1,12 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-
-import '../../../../core/error/app_exception.dart';
-import '../../../../core/error/error_handler.dart';
-import '../../../../shared/models/app_result.dart';
-import '../../domain/repositories/wallet_repository.dart';
-import '../datasources/wallet_local_data_source.dart';
+import 'package:trading_app_021/core/error/app_exception.dart';
+import 'package:trading_app_021/core/error/error_handler.dart';
+import 'package:trading_app_021/features/wallet/data/datasources/wallet_local_data_source.dart';
+import 'package:trading_app_021/features/wallet/domain/repositories/wallet_repository.dart';
+import 'package:trading_app_021/shared/models/app_result.dart';
 
 class WalletRepositoryImpl implements WalletRepository {
   WalletRepositoryImpl(this._localDataSource);

@@ -1,5 +1,5 @@
-import '../../../../core/constants/stock_constants.dart';
-import '../repositories/market_repository.dart';
+import 'package:trading_app_021/core/constants/stock_constants.dart';
+import 'package:trading_app_021/features/market/domain/repositories/market_repository.dart';
 
 class GetStocks {
   const GetStocks(this._repository);
